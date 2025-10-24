@@ -1,0 +1,59 @@
+services:
+  db:
+    restart: always
+    image: postgres:17
+    volumes:
+      - fider_db:///
+    environment:
+      POSTGRES_USER: fider
+      POSTGRES_PASSWORD: SUAsenhaqui
+      POSTGRES_DB: fider
+
+  mailhog:
+    image: mailhog/mailhog
+
+    restart: always
+    ports:
+      - ""  
+      - ""  # Porta SMTP
+
+  app:
+    restart: always
+    image: 
+    ports:
+      - ":"
+    depends_on:
+      - db
+      - mailhog
+    environment:
+      # Public Host Name
+      BASE_URL: "https://seusite"
+
+      # Connection string to the PostgreSQL database
+      DATABASE_URL: "postgres://fider:..."
+
+      # Generate a secure secret, for example using https://jwtsecrets.com
+      JWT_SECRET: "gere uma senha secreta"
+
+      # From which account e-mails will be sent
+      EMAIL_NOREPLY: "noreply@seudominio"
+
+      # === Configuração SMTP com o (Mailhog) ===
+      #serve para você conseguir receber o primeiro email de confirmação 
+      EMAIL_SMTP_HOST: ""
+      EMAIL_SMTP_PORT: ""
+      EMAIL_SMTP_FROM: ""
+      EMAIL_SMTP_USERNAME: ""
+      EMAIL_SMTP_PASSWORD: ""
+      EMAIL_SMTP_TLS: "false"
+
+      # === importante ir nas credenciais do google e fazer suas credencias ===
+      # https://console.cloud.google.com/apis/credentials
+      # Credentials → Create Credentials → OAuth Client ID.
+      OAUTH_GOOGLE_CLIENTID: ${OAUTH_GOOGLE_CLIENTID}
+      OAUTH_GOOGLE_SECRET: ${OAUTH_GOOGLE_CLIENTSECRET}
+
+
+
+volumes:
+  fider_db:
